@@ -15,6 +15,7 @@ struct FixedListDividerDelegate<Item: FixedListItem>: DropDelegate {
     @Binding var hoveringIndex: Int?
 
     func performDrop(info: DropInfo) -> Bool {
+        hoveringIndex = nil
         if let draggingItem, info.hasItemsConforming(to: [.item]),
            let fromIndex = items.firstIndex(of: draggingItem),
            fromIndex != index && fromIndex + 1 != index {
